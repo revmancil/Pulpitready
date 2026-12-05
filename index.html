@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulpitReady</title>
+<meta name="description" content="PulpitReady — premium travel and lifestyle accessories for ministers, pastors, bishops and ministry professionals. Equipped for the Calling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, reverent, quietly premium — a well-made garment, not a sales pitch.
+   IDEA: the clergy collar — a black field broken by one crisp white tab.
+   PICTURE: a rolling garment bag, open, a robe and stole hanging inside, collar tab at the neck.
+   COLOUR and TYPE: cassock black, collar white, one liturgical red; Cormorant Garamond titles, Figtree text.
+   LAYOUT: full-bleed black hero, white collection grid, red-edged Elite band, black footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf8,#0f0e10);--ink:light-dark(#141215,#f2f0ec);--soft:light-dark(#5b5660,#aaa4ae);
+  --card:light-dark(#ffffff,#18171a);--line:light-dark(#e6e2dc,#2a282d);
+  --black:#121013;--white:#f7f5f1;--red:#b3122e;--redhi:light-dark(#b3122e,#e0445e);--gold:#c9b98f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:26px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:2px;font:600 15px Figtree,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#930d24}
+.btn.ghost{border-color:currentColor;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--redhi);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--black);color:var(--white);border-bottom:1px solid #2a272c}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Cormorant Garamond",serif;letter-spacing:.02em;text-decoration:none}
+.logo b{display:inline-block;width:12px;height:22px;background:var(--white);border-radius:1px;box-shadow:0 0 0 3px var(--black),0 0 0 4px #3a363c}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{display:inline-block;padding:10px 0;text-decoration:none;color:#cfcad2;font-size:15px}
+nav ul a:hover{color:#fff}
+
+/* hero */
+.hero{background:var(--black);color:var(--white)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .tag{font:italic 600 24px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:18px}
+.hero p.lead{font-size:17px;color:#d6d1d8;max-width:52ch;margin:22px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .fig{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.hero .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .note{margin-top:28px;font-size:14px;color:#9f99a4}
+
+/* collection */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:32px}
+.head p{color:var(--soft);max-width:56ch;margin-top:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font:500 15px Figtree,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.card .art{background:var(--black);aspect-ratio:16/10;display:grid;place-items:center}
+.card .art svg{width:62%;height:78%}
+.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .kind{font-size:14px;color:var(--soft)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .price{font:600 18px Figtree,sans-serif;white-space:nowrap}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.card ul li{margin:3px 0}
+.card.elite{border-color:var(--red)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;color:#fff;background:var(--red);padding:2px 9px;border-radius:2px}
+
+/* elite */
+.elite-band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.elite-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.elite-band p{color:var(--soft);margin-top:16px;max-width:52ch}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600;border-bottom:0}
+tfoot tr.total td{font-size:20px;color:var(--redhi);border-top:2px solid var(--ink)}
+.small{font-size:14px;color:var(--soft);margin-top:12px}
+
+/* for whom */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 36px;margin-top:36px}
+.who h3{font-size:24px;margin-bottom:8px}
+.who p{color:var(--soft)}
+.who div{border-top:2px solid var(--ink);padding-top:16px}
+
+/* list */
+.list{background:var(--black);color:var(--white)}
+.list .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.list p{color:#cfcad2;margin-top:14px;max-width:50ch}
+form{display:grid;gap:12px}
+label{font-size:14px;color:#cfcad2}
+input,select{width:100%;min-height:46px;font:16px Figtree,sans-serif;padding:0 14px;border:1px solid #3d3940;background:#1b191d;color:var(--white);border-radius:2px}
+.msg{min-height:1.6em;font-size:15px;color:var(--gold)}
+
+footer{background:var(--black);color:#9f99a4;border-top:1px solid #2a272c}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(5vw,16px);font-size:14px}
+
+@media(max-width:860px){
+  .hero .wrap,.elite-band .wrap,.list .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .fig{max-height:420px}
+}
+@media(max-width:600px){nav ul{margin-left:0}nav ul a{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s ease,box-shadow .2s ease}.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><b aria-hidden="true"></b>PulpitReady</a>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#elite">Elite system</a></li>
+      <li><a href="#calling">Who it serves</a></li>
+      <li><a href="#launch">Launch list</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <p class="tag">Equipped for the Calling.</p>
+      <h1>Travel well. Arrive ready to preach.</h1>
+      <p class="lead">PulpitReady makes premium travel and lifestyle accessories for ministers, pastors, bishops and ministry professionals. They keep robes pressed, collars crisp and sermon notes in order, from the airport to the pulpit.</p>
+      <div class="cta">
+        <a class="btn red" href="#collection">Explore the collection</a>
+        <a class="btn ghost" href="#launch">Join the launch list</a>
+      </div>
+      <p class="note">Eight pieces. Designed around vestments, not business suits.</p>
+    </div>
+    <div class="fig" role="img" aria-label="Illustration of the PulpitReady Journey rolling garment bag, open, with a clergy robe and red stole hanging inside">
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="bag" x1="0" x2="1"><stop offset="0" stop-color="#2b282e"/><stop offset=".55" stop-color="#1e1c21"/><stop offset="1" stop-color="#151317"/></linearGradient>
+          <linearGradient id="robe" x1="0" x2="1"><stop offset="0" stop-color="#0b0a0c"/><stop offset=".5" stop-color="#26232a"/><stop offset="1" stop-color="#0b0a0c"/></linearGradient>
+          <linearGradient id="stole" x1="0" x2="1"><stop offset="0" stop-color="#8d0e24"/><stop offset=".5" stop-color="#c8193a"/><stop offset="1" stop-color="#8d0e24"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#3a3340" stop-opacity=".9"/><stop offset="1" stop-color="#121013" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="250" cy="220" r="240" fill="url(#glow)"/>
+        <ellipse cx="250" cy="468" rx="170" ry="14" fill="#000" opacity=".55"/>
+        <!-- handle -->
+        <rect x="222" y="26" width="10" height="64" rx="3" fill="#56515a"/><rect x="268" y="26" width="10" height="64" rx="3" fill="#56515a"/>
+        <rect x="214" y="18" width="72" height="16" rx="8" fill="#6e6873"/>
+        <!-- bag shell -->
+        <rect x="110" y="84" width="280" height="370" rx="26" fill="url(#bag)" stroke="#3b373f" stroke-width="2"/>
+        <rect x="126" y="100" width="248" height="338" rx="16" fill="#0d0c0e"/>
+        <path d="M126 116 a16 16 0 0 1 16 -16 h216 a16 16 0 0 1 16 16" fill="none" stroke="#c9b98f" stroke-width="1.5" opacity=".7"/>
+        <!-- hanger -->
+        <path d="M250 112 q0 -10 9 -10" fill="none" stroke="#c9b98f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M168 150 L250 118 L332 150" fill="none" stroke="#c9b98f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- robe -->
+        <path d="M172 150 Q250 128 328 150 L350 420 Q250 432 150 420 Z" fill="url(#robe)"/>
+        <path d="M200 160 L186 418 M300 160 L314 418" stroke="#2f2c33" stroke-width="2"/>
+        <!-- collar -->
+        <path d="M222 140 Q250 156 278 140 L276 156 Q250 170 224 156 Z" fill="#050405"/>
+        <rect x="243" y="146" width="14" height="14" rx="1.5" fill="#f7f5f1"/>
+        <!-- stole -->
+        <path d="M226 158 L210 410 L236 410 L244 168 Z" fill="url(#stole)"/>
+        <path d="M274 158 L290 410 L264 410 L256 168 Z" fill="url(#stole)"/>
+        <path d="M216 380 h18 M220 388 h16 M266 380 h18 M266 388 h16" stroke="#c9b98f" stroke-width="2" opacity=".8"/>
+        <path d="M223 300 v18 M216 309 h14" stroke="#c9b98f" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M277 300 v18 M270 309 h14" stroke="#c9b98f" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- light edge -->
+        <path d="M112 112 v320" stroke="#5b5560" stroke-width="2" opacity=".6"/>
+        <!-- wheels -->
+        <circle cx="150" cy="456" r="13" fill="#2b282e" stroke="#57525b" stroke-width="3"/>
+        <circle cx="350" cy="456" r="13" fill="#2b282e" stroke="#57525b" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="collection" aria-labelledby="col-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="col-h">The core collection</h2>
+        <p>Each piece answers a problem every traveling minister knows: wrinkled robes, lost collar tabs, tangled stoles, and sermon notes spread across a hotel bed.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter the collection">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="travel" aria-pressed="false">Travel</button>
+        <button type="button" data-f="vestment" aria-pressed="false">Vestment care</button>
+        <button type="button" data-f="ministry" aria-pressed="false">Pulpit &amp; pastoral</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band elite-band" id="elite" aria-labelledby="el-h">
+  <div class="wrap">
+    <div>
+      <h2 id="el-h">PulpitReady Elite: the whole system in one order</h2>
+      <p>For bishops, evangelists and itinerant preachers who are on the road every month. Elite brings the core travel and vestment pieces together in matching finishes, packed to work as one.</p>
+      <p class="small">Proposed contents and pricing for planning. Final bundle contents to be confirmed before launch.</p>
+      <div class="cta" style="margin-top:24px"><a class="btn red" href="#launch">Reserve an Elite</a></div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Included</th><th class="n">Sold separately</th></tr></thead>
+        <tbody id="elite-rows"></tbody>
+        <tfoot>
+          <tr><td>Value if bought separately</td><td class="n" id="el-sum"></td></tr>
+          <tr class="total"><td>Elite price</td><td class="n">$299</td></tr>
+          <tr><td>You save</td><td class="n" id="el-save"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calling" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h">Made for the people who carry the Word</h2>
+    <div class="who">
+      <div><h3>Pastors</h3><p>Sunday to Sunday, revival to conference. Arrive with your robe and notes ready, not rescued from a duffel bag.</p></div>
+      <div><h3>Bishops &amp; overseers</h3><p>Multiple vestments, many collars, constant travel. Elite keeps the full wardrobe in order between jurisdictions.</p></div>
+      <div><h3>Chaplains</h3><p>Hospitals, prisons, the military, hospice. Care puts what you need for a pastoral visit in one bag.</p></div>
+      <div><h3>Evangelists &amp; guest preachers</h3><p>New pulpit each week. Pro gives you a familiar workstation wherever you stand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band list" id="launch" aria-labelledby="ls-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ls-h">Be first when PulpitReady launches</h2>
+      <p>Join the launch list for first access to the collection. It also helps us decide which pieces to produce first.</p>
+    </div>
+    <form id="f" novalidate>
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+      <div><label for="role">I serve as</label>
+        <select id="role"><option>Pastor</option><option>Bishop or overseer</option><option>Minister or elder</option><option>Chaplain</option><option>Evangelist or guest preacher</option><option>Buying a gift</option></select></div>
+      <div><label for="want">Most interested in</label><select id="want"></select></div>
+      <button class="btn red" type="submit">Join the list</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PulpitReady. Equipped for the Calling.</span>
+    <span>Prices are target retail, in US dollars.</span>
+  </div>
+</footer>
+
+<script>
+{
+const icons={
+  journey:'<rect x="30" y="22" width="60" height="86" rx="8" fill="#2b282e" stroke="#5b5560" stroke-width="2"/><rect x="52" y="6" width="16" height="18" rx="3" fill="none" stroke="#6e6873" stroke-width="3"/><path d="M42 40 L60 32 L78 40 L82 100 L38 100 Z" fill="#0b0a0c"/><rect x="57" y="35" width="6" height="6" fill="#f7f5f1"/><path d="M54 42 L50 98 L56 98 L58 44 Z M66 42 L70 98 L64 98 L62 44 Z" fill="#b3122e"/><circle cx="38" cy="112" r="5" fill="#57525b"/><circle cx="82" cy="112" r="5" fill="#57525b"/>',
+  robeguard:'<path d="M60 12 q0 -6 6 -6" fill="none" stroke="#c9b98f" stroke-width="2.5"/><path d="M24 30 L60 16 L96 30 L102 110 L18 110 Z" fill="#e9e6e0" opacity=".16" stroke="#cfcad2" stroke-width="2" stroke-dasharray="5 4"/><path d="M30 32 L60 20 L90 32 L94 104 L26 104 Z" fill="#0b0a0c"/><rect x="56" y="24" width="8" height="8" fill="#f7f5f1"/>',
+  pro:'<path d="M14 92 L60 70 L106 92 L60 114 Z" fill="#2b282e" stroke="#5b5560" stroke-width="2"/><path d="M30 86 L60 72 L90 86 L60 100 Z" fill="#f7f5f1" opacity=".9"/><path d="M40 86 h40 M44 90 h32" stroke="#9f99a4" stroke-width="1.5"/><rect x="80" y="40" width="8" height="38" rx="2" fill="#57525b"/><path d="M72 40 h24" stroke="#c9b98f" stroke-width="3" stroke-linecap="round"/><circle cx="84" cy="34" r="5" fill="#c9b98f"/>',
+  collar:'<rect x="14" y="30" width="92" height="66" rx="8" fill="#2b282e" stroke="#5b5560" stroke-width="2"/>'+[0,1,2].map(i=>`<rect x="${24+i*30}" y="44" width="22" height="38" rx="3" fill="#0d0c0e"/><rect x="${30+i*30}" y="52" width="10" height="20" rx="1.5" fill="#f7f5f1"/>`).join(''),
+  stole:'<rect x="14" y="20" width="92" height="88" rx="8" fill="#2b282e" stroke="#5b5560" stroke-width="2"/>'+['#b3122e','#5b2a86','#2f7a4a','#e9e6e0'].map((c,i)=>`<rect x="${24+i*20}" y="30" width="12" height="70" rx="2" fill="${c}"/><path d="M${27+i*20} 88 h6" stroke="#c9b98f" stroke-width="2"/>`).join(''),
+  refresh:'<path d="M18 50 Q18 36 32 36 H88 Q102 36 102 50 V96 Q102 106 92 106 H28 Q18 106 18 96 Z" fill="#2b282e" stroke="#5b5560" stroke-width="2"/><path d="M18 52 H102" stroke="#c9b98f" stroke-width="2"/><path d="M48 36 Q60 18 72 36" fill="none" stroke="#6e6873" stroke-width="4"/><rect x="34" y="62" width="10" height="30" rx="3" fill="#cfcad2"/><rect x="52" y="68" width="14" height="24" rx="4" fill="#9f99a4"/><rect x="74" y="60" width="10" height="32" rx="3" fill="#cfcad2"/>',
+  care:'<rect x="16" y="34" width="88" height="70" rx="8" fill="#2b282e" stroke="#5b5560" stroke-width="2"/><path d="M46 34 V24 Q46 18 52 18 H68 Q74 18 74 24 V34" fill="none" stroke="#6e6873" stroke-width="4"/><path d="M60 50 v38 M47 62 h26" stroke="#f7f5f1" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="90" r="6" fill="#b3122e"/>',
+  elite:'<rect x="8" y="34" width="44" height="72" rx="6" fill="#2b282e" stroke="#5b5560" stroke-width="2"/><rect x="24" y="22" width="12" height="14" rx="3" fill="none" stroke="#6e6873" stroke-width="2.5"/><path d="M18 46 L30 40 L42 46 L44 98 L16 98 Z" fill="#0b0a0c"/><rect x="28" y="43" width="4" height="4" fill="#f7f5f1"/><path d="M27 48 L25 96 L29 96 Z M33 48 L35 96 L31 96 Z" fill="#b3122e"/><rect x="58" y="60" width="54" height="22" rx="4" fill="#2b282e" stroke="#5b5560" stroke-width="2"/><rect x="64" y="65" width="6" height="12" fill="#f7f5f1"/><rect x="76" y="65" width="6" height="12" fill="#b3122e"/><rect x="88" y="65" width="6" height="12" fill="#5b2a86"/><rect x="58" y="86" width="54" height="20" rx="6" fill="#2b282e" stroke="#c9b98f" stroke-width="1.5"/>'
+};
+const products=[
+  {id:'journey',name:'PulpitReady Journey',kind:'Rolling clergy garment bag',price:'$149–$199',cat:'travel',
+   pts:['Full-length hanging space for pulpit robes and cassocks','Interior stole bar and collar pocket','Carry-on sized, four-wheel glide']},
+  {id:'robeguard',name:'PulpitReady RobeGuard',kind:'Robe protector',price:'$25',cat:'vestment',
+   pts:['Breathable, full-length cover for any robe','Keeps out dust, makeup and coffee','Folds into its own pocket']},
+  {id:'pro',name:'PulpitReady Pro',kind:'Portable preaching workstation',price:'$79',cat:'ministry',
+   pts:['Fold-flat lectern surface for notes or a tablet','Bible and phone ledge, page clip','Packs inside Journey']},
+  {id:'collar',name:'PulpitReady CollarVault',kind:'Clergy collar organizer',price:'$29',cat:'vestment',
+   pts:['Rigid case keeps tabs and collars from bending','Separate slots for tab and band collars','Slim enough for a jacket pocket']},
+  {id:'stole',name:'PulpitReady StoleVault',kind:'Clergy stole organizer',price:'$39',cat:'vestment',
+   pts:['Holds stoles for every liturgical season','Soft-lined sleeves protect embroidery','Roll-up or hanging use']},
+  {id:'refresh',name:'PulpitReady Refresh',kind:'Executive toiletry bag',price:'$35',cat:'travel',
+   pts:['Hanging hook for small hotel bathrooms','Water-resistant lining','Room for lint roller and steamer']},
+  {id:'care',name:'PulpitReady Care',kind:'Pastoral visitation kit',price:'$89',cat:'ministry',
+   pts:['Communion set and anointing oil stock','Pocket Bible and prayer card sleeve','Discreet case for hospital and home visits']},
+  {id:'elite',name:'PulpitReady Elite',kind:'Complete ministry travel system',price:'$299',cat:'travel',elite:true,
+   pts:['Journey plus the core vestment pieces','Matching finishes, packed as one system','For ministers on the road every month']}
+];
+const grid=document.getElementById('grid');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+grid.innerHTML=products.map(p=>`
+  <article class="card${p.elite?' elite':''}" data-cat="${p.cat}">
+    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">${icons[p.id]}</svg></div>
+    <div class="body">
+      ${p.elite?'<span class="badge">The complete system</span>':''}
+      <div class="row"><h3>${esc(p.name.replace('PulpitReady ',''))}</h3><span class="price">${esc(p.price)}</span></div>
+      <p class="kind">${esc(p.kind)}</p>
+      <ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    </div>
+  </article>`).join('');
+
+const btns=[...document.querySelectorAll('.filters button')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const f=b.dataset.f;
+  grid.querySelectorAll('.card').forEach(c=>{c.hidden=!(f==='all'||c.dataset.cat===f)});
+}));
+
+const elite=[['Journey garment bag, premium edition',199],['RobeGuard',25],['CollarVault',29],['StoleVault',39],['Refresh toiletry bag',35]];
+const sum=elite.reduce((a,[,v])=>a+v,0);
+document.getElementById('elite-rows').innerHTML=elite.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="n">$${v}</td></tr>`).join('');
+document.getElementById('el-sum').textContent='$'+sum;
+document.getElementById('el-save').textContent='$'+(sum-299);
+
+const want=document.getElementById('want');
+want.innerHTML=products.map(p=>`<option>${esc(p.name.replace('PulpitReady ',''))}</option>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=document.getElementById('em'),msg=document.getElementById('msg');
+  if(!em.checkValidity()||!em.value){msg.textContent='Please enter a valid email address.';em.focus();return}
+  msg.textContent='Thank you. Sign-ups are not connected yet in this preview, so nothing was sent.';
+});
+}
+</script>
+</body>
+</html>
